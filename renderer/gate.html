@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Vulqen</title>
+<style>
+  :root { --ink: #262B4A; --ink2: #5A6083; --lav: #B9C4EE; --peri: #8E9AD8; --core: #F3F5FF; --mist: #E3E7F8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: transparent; font: 15px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); overflow: hidden; user-select: none; }
+  .veil { position: fixed; inset: 0; background: rgba(28, 31, 58, .62); backdrop-filter: blur(2px); opacity: 0; transition: opacity .35s ease; display: grid; place-items: center; }
+  .on .veil { opacity: 1; }
+  .card { width: min(440px, calc(100vw - 48px)); background: linear-gradient(180deg, #FBFCFF, var(--core)); border-radius: 26px; padding: 30px 30px 26px; box-shadow: 0 30px 80px rgba(10, 12, 40, .45), inset 0 0 0 1px rgba(255,255,255,.8); text-align: center; transform: translateY(14px) scale(.97); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.25,1.1), opacity .3s ease; }
+  .on .card { transform: none; opacity: 1; }
+  img { width: 56px; height: 56px; border-radius: 16px; display: block; margin: 0 auto 14px; }
+  .ey { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--peri); font-variant-numeric: tabular-nums; }
+  h1 { margin: 0 0 8px; font: 650 24px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+  p.sub { margin: 0 0 22px; color: var(--ink2); }
+  .acts { display: flex; flex-direction: column; gap: 10px; }
+  button { font: 600 15px/1 inherit; font-family: inherit; border: 0; border-radius: 14px; padding: 15px 18px; cursor: pointer; transition: transform .15s ease, background .2s ease, opacity .2s ease; }
+  button:active { transform: scale(.98); }
+  .go { background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgba(38, 43, 74, .28); }
+  .go:hover { background: #333962; }
+  .anyway { background: transparent; color: var(--ink2); box-shadow: inset 0 0 0 1.5px var(--mist); font-variant-numeric: tabular-nums; }
+  .anyway:disabled { cursor: default; opacity: .55; }
+  .anyway:not(:disabled):hover { background: var(--mist); color: var(--ink); }
+  button:focus-visible { outline: 3px solid var(--peri); outline-offset: 2px; }
+  .fine { margin: 16px 0 0; font-size: 12.5px; color: var(--ink2); }
+  @media (prefers-reduced-motion: reduce) { .veil, .card { transition: none; } }
+</style>
+</head>
+<body>
+<div class="veil">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="g-t">
+    <img src="logo.png" alt="">
+    <p class="ey" id="g-left">Focus</p>
+    <h1 id="g-t">Still want to open this?</h1>
+    <p class="sub" id="g-sub"></p>
+    <div class="acts">
+      <button type="button" class="go" id="g-back">Back to work</button>
+      <button type="button" class="anyway" id="g-open" disabled>Open anyway in 10 s</button>
+    </div>
+    <p class="fine" id="g-fine">Open anyway gives you 5 minutes on it.</p>
+  </div>
+</div>
+<script src="gate.js"></script>
+</body>
+</html>

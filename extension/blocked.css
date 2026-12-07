@@ -1,0 +1,212 @@
+:root {
+  --ink: #262B4A;
+  --ink-2: #565D84;
+  --ink-3: #8A90B2;
+  --lav: #B9C4EE;
+  --peri: #8E9AD8;
+  --core: #F3F5FF;
+  --mist: #E3E7F8;
+  --card: rgba(255, 255, 255, 0.72);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 40rem at 50% -10%, rgba(185, 196, 238, 0.55), transparent 70%),
+    radial-gradient(40rem 30rem at 85% 110%, rgba(142, 154, 216, 0.22), transparent 70%),
+    var(--core);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px 20px 56px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.brand img { border-radius: 8px; display: block; }
+.brand .wordmark { height: 14px; width: auto; display: block; }
+
+.card {
+  width: min(460px, 100%);
+  padding: 36px 32px 28px;
+  border-radius: 28px;
+  background: var(--card);
+  border: 1px solid var(--mist);
+  box-shadow: 0 24px 60px -30px rgba(38, 43, 74, 0.35), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.ring {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  animation: breathe 8s ease-in-out infinite;
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--mist) 70%);
+  box-shadow: 0 0 0 1px rgba(142, 154, 216, 0.18), 0 18px 36px -18px rgba(38, 43, 74, 0.45);
+}
+.ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring circle { fill: none; stroke-width: 6; }
+.ring .track { stroke: var(--mist); }
+.ring .arc {
+  stroke: var(--peri);
+  stroke-linecap: round;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+}
+.ring .core {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.ring strong {
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ring span {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0 auto;
+  max-width: 34ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.lead b { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+
+/* Read by screen readers; the ring shows the same thing. */
+.left {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.btn:active:not(:disabled) { transform: scale(0.985); }
+.btn:focus-visible { outline: 3px solid var(--lav); outline-offset: 2px; }
+
+.primary {
+  border: 0;
+  color: var(--core);
+  background: var(--ink);
+  box-shadow: 0 10px 22px -14px rgba(38, 43, 74, 0.9);
+}
+.primary:hover { background: #31375E; }
+
+.secondary {
+  border: 1px solid var(--mist);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.6);
+}
+.secondary:hover:not(:disabled) { border-color: var(--lav); background: #fff; }
+.secondary:disabled { cursor: default; color: var(--ink-3); }
+.secondary .label { position: relative; font-variant-numeric: tabular-nums; }
+.secondary .fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, rgba(185, 196, 238, 0.35), rgba(142, 154, 216, 0.28));
+  transition: width 0.25s linear;
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+body.free .ring { animation: none; }
+body.free .ring .arc { stroke: var(--lav); }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: none; }
+  .ring .arc, .secondary .fill, .btn { transition: none; }
+}
+
+@media (max-height: 640px) {
+  .wrap { gap: 16px; padding-block: 20px; }
+  .ring { width: 112px; height: 112px; margin-bottom: 14px; }
+  .ring strong { font-size: 34px; }
+}

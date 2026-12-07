@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Vulqen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root" class="h-left v-up">
+  <section id="card-tasks" class="pane card closed" aria-label="Today's tasks">
+    <header class="c-head">
+      <svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" class="trk"/><circle cx="12" cy="12" r="9.5" class="prg" id="ring"/></svg>
+      <div class="c-title"><b>Today</b><small id="count">0 of 0 done</small></div>
+      <button class="ico" type="button" id="clear" title="Delete completed tasks" aria-label="Delete completed tasks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6h11M8 6V4.6c0-.4.3-.7.7-.7h2.6c.4 0 .7.3.7.7V6M6 6l.7 9.3c0 .5.5.9 1 .9h4.6c.5 0 1-.4 1-.9L14 6M8.7 9v4.5M11.3 9v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </header>
+    <ul id="list"></ul>
+    <form id="add" autocomplete="off"><span aria-hidden="true">+</span><input id="new" maxlength="120" placeholder="Add a task" aria-label="New task"></form>
+  </section>
+
+  <section id="card-focus" class="pane card closed" aria-label="Focus">
+    <div id="f-idle">
+      <header class="c-head"><div class="c-title"><b>Focus</b><small>Pick a length, then start</small></div></header>
+      <div class="presets" role="group" aria-label="Focus presets">
+        <button type="button" data-min="15">15</button><button type="button" data-min="25">25</button><button type="button" data-min="50">50</button><button type="button" data-min="90">90</button>
+      </div>
+      <div class="dur" role="group" aria-label="Focus length">
+        <button type="button" id="minus" aria-label="5 minutes less">−</button>
+        <output id="durv" aria-live="polite">25 min</output>
+        <button type="button" id="plus" aria-label="5 minutes more">+</button>
+      </div>
+      <button type="button" id="start" class="go wide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.2v9.6L15 10z" fill="currentColor"/></svg><span id="start-l">Start focus</span></button>
+    </div>
+    <div id="f-run" hidden>
+      <div class="f-top"><b id="fkind">Focus</b><small id="fends"></small></div>
+      <div class="clock" id="fclock">25:00</div>
+      <div class="track"><i id="fprog"></i></div>
+      <div class="f-btns">
+        <button type="button" id="fmore" class="soft">+5 min</button>
+        <button type="button" id="fstop" class="go stop"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.5" fill="currentColor"/></svg><span id="fstop-l">Stop</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="card-agents" class="pane card closed" aria-label="AI agents">
+    <header class="c-head">
+      <span class="ag-ico" aria-hidden="true"><svg viewBox="0 0 20 20" class="robot"><path class="ant" d="M10 2.4v2.5"/><circle class="ant" cx="10" cy="2.2" r=".95"/><rect x="4.3" y="5" width="11.4" height="9.6" rx="3.1"/><path d="M2.7 8.6v3M17.3 8.6v3"/><circle class="eye" cx="7.7" cy="9.4" r="1.15"/><circle class="eye" cx="12.3" cy="9.4" r="1.15"/><path class="mouth" d="M8.2 12.3h3.6"/></svg></span>
+      <div class="c-title"><b>AI agents</b><small id="ag-sub">Last hour</small></div>
+      <button class="ico" type="button" id="ag-all" title="All agents and connections" aria-label="All agents and connections"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5.5h7v7M14.2 5.8L5.6 14.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </header>
+    <ul id="ag-list"></ul>
+  </section>
+
+  <nav id="bar" class="closed" aria-label="Vulqen">
+    <span class="hov" aria-hidden="true"></span>
+    <button type="button" data-act="tasks" style="--i:0" title="Today's tasks">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ck" d="M3.8 6.1l1.4 1.4 2.6-2.7"/><path class="ck ck2" d="M3.8 12.6l1.4 1.4 2.6-2.7"/><path class="ln" d="M10.4 6.4h6"/><path class="ln ln2" d="M10.4 12.9h6"/></svg>
+      <span>Today</span><b class="n" id="left" hidden>0</b>
+    </button>
+    <button type="button" data-act="focus" style="--i:1" title="Focus">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11.2" r="5.8"/><path class="hand" d="M10 8.3v3.1l2 1.3"/><path class="crown" d="M8.4 3.4h3.2M10 3.4v2"/></svg>
+      <span id="flabel">Focus</span>
+    </button>
+    <button type="button" data-act="agents" style="--i:2" title="Your AI agents" id="ag-btn">
+      <svg viewBox="0 0 20 20" aria-hidden="true" class="robot"><path class="ant" d="M10 2.4v2.5"/><circle class="ant" cx="10" cy="2.2" r=".95"/><rect x="4.3" y="5" width="11.4" height="9.6" rx="3.1"/><path d="M2.7 8.6v3M17.3 8.6v3"/><circle class="eye" cx="7.7" cy="9.4" r="1.15"/><circle class="eye" cx="12.3" cy="9.4" r="1.15"/><path class="mouth" d="M8.2 12.3h3.6"/></svg>
+      <span>Agents</span><b class="n" id="ag-n" hidden>0</b>
+    </button>
+    <button type="button" data-act="music" style="--i:3" title="Play your playlist" id="mu-btn">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><g class="note"><path d="M8 14.6V5.4l7.2-1.7v9.1"/><circle cx="6.1" cy="14.6" r="1.9"/><circle cx="13.3" cy="12.8" r="1.9"/></g><g class="eq"><path class="b1" d="M5 16V9"/><path class="b2" d="M10 16V5"/><path class="b3" d="M15 16V8"/></g></svg>
+      <span id="mu-l">Music</span>
+    </button>
+    <button type="button" data-act="app" style="--i:4" title="Open the Vulqen app">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6.5h13M3.5 13.5h13"/><circle class="knob k1" cx="12.6" cy="6.5" r="1.9"/><circle class="knob k2" cx="7.4" cy="13.5" r="1.9"/></svg>
+      <span>App</span>
+    </button>
+    <button type="button" data-act="brk" title="Take a break" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 8.6h9.2v3a4.6 4.6 0 0 1-9.2 0z"/><path d="M13.4 9.6h1.1a1.9 1.9 0 0 1 0 3.8h-1.4"/><path class="steam" d="M7.4 3.4c-.6.8.6 1.5 0 2.4M10.4 3.4c-.6.8.6 1.5 0 2.4"/></svg>
+      <span id="brk-l">Break</span>
+    </button>
+    <button type="button" data-act="quick" title="Add a task" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.6v10.8M4.6 10h10.8"/></svg>
+      <span>Add</span>
+    </button>
+    <button type="button" data-act="week" title="Your week" hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.6" width="13.6" height="12.8" rx="3"/><g class="bars"><path d="M6.7 13v-2.4"/><path d="M10 13V7.4"/><path d="M13.3 13V9.4"/></g></svg>
+      <span>Week</span>
+    </button>
+  </nav>
+
+  <div id="bubble" class="out"><span id="bub-logo" hidden></span><span class="txt"></span><button type="button" id="bub-act" hidden></button>
+    <div class="tour-foot" id="tour-foot" hidden><span class="dots" id="tour-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button type="button" class="skip" id="tour-skip">Skip</button><button type="button" class="next" id="tour-next">Next</button></div>
+  </div>
+  <canvas id="mascot" aria-label="Vulqen"></canvas>
+  <canvas id="drop" aria-hidden="true"></canvas>
+</div>
+<div id="satlab" hidden aria-hidden="true"><i class="sd"></i><div><b></b><small></small></div></div>
+<button id="dot" type="button" hidden title="Wake Vulqen" aria-label="Wake Vulqen"><i></i></button>
+<script src="brands.js"></script>
+<script src="states.js"></script>
+<script src="arc.js"></script>
+<script src="three.min.js"></script>
+<script src="vulqen.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

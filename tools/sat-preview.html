@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Vulqen satellites preview</title>
+<style>body{margin:0;background:#dfe5f3;font:13px system-ui;display:flex;gap:20px;padding:16px;align-items:flex-start}#big{width:520px;height:520px;background:linear-gradient(160deg,#eef1fa,#d3dbef)}#dark{width:260px;height:260px;background:#121630}#small{width:96px;height:96px;background:#e8ecf7}pre{margin:0}</style>
+<canvas id="big"></canvas><div><canvas id="small"></canvas><br><canvas id="dark"></canvas><pre id="log"></pre></div>
+<script src="../renderer/three.min.js"></script><script src="../renderer/vulqen.js"></script>
+<script>
+const T=THREE,{Vulqen,makeEnv}=VulqenKit;
+function rig(id,px){const c=document.getElementById(id),r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(devicePixelRatio);r.setSize(px,px,false);r.outputEncoding=T.sRGBEncoding;r.setClearColor(0,0);
+  const s=new T.Scene();s.environment=makeEnv(r);const cam=new T.PerspectiveCamera(27,1,.1,50);cam.position.set(0,.1,7.4);cam.lookAt(0,-.1,0);
+  s.add(new T.HemisphereLight(0xffffff,0x7f88c4,.3));const k=new T.DirectionalLight(0xffffff,.55);k.position.set(-2.5,3.5,4);s.add(k);const rl=new T.DirectionalLight(0xffffff,.45);rl.position.set(1.5,2,-4);s.add(rl);
+  const v=new Vulqen();s.add(v.world);return{r,s,cam,v};}
+const R=[rig("big",520),rig("small",96),rig("dark",260)];
+const A=(id,kind,state)=>({id,kind,name:kind,state});
+const steps=[[0,"repos",[]],[1.2,"repos",[A("c1","claude","run")]],[2.4,"focus",[A("c1","claude","run"),A("x1","codex","run"),A("g1","chatgpt","run")]],
+ [5,"focus",[A("c1","claude","run"),A("x1","codex","wait"),A("g1","chatgpt","run")]],[8,"repos",[A("c1","claude","done"),A("x1","codex","wait"),A("g1","chatgpt","run")]],
+ [11,"fait",[A("c1","claude","done"),A("x1","codex","run"),A("g1","chatgpt","done")]],[14,"colere",[A("x1","codex","err"),A("k1","kimi","run")]],[17,"pause",[A("x1","codex","run"),A("k1","kimi","wait"),A("a","claude","run"),A("b","codex","run"),A("c","chatgpt","run"),A("d","claude","wait"),A("e","codex","run"),A("f","chatgpt","run")]],[21,"repos",[]]];
+let si=0,t0=performance.now(),last=t0,errs=[];window.onerror=(m)=>errs.push(m);
+window.__seek=(i)=>{si=i;t0=performance.now()-steps[i][0]*1000;};
+function loop(now){requestAnimationFrame(loop);const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+  while(si<steps.length&&t>=steps[si][0]){const [,st,ag]=steps[si];R.forEach(x=>{x.v.setState(st);x.v.setAgents(ag);});si++;}
+  if(t>23){t0=now;si=0;}
+  R.forEach(x=>{x.v.update(dt,now/1000);x.r.render(x.s,x.cam);});
+  document.getElementById("log").textContent="t="+t.toFixed(1)+" step "+si+"\nsat "+R[0].v.sat.size+" absorbing "+R[0].v.absorbing.length+"\nerrors "+errs.length+(errs[0]?"\n"+errs[0]:"");}
+requestAnimationFrame(loop);
+</script>

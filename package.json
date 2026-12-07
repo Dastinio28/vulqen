@@ -1,0 +1,132 @@
+{
+  "name": "vulqen",
+  "productName": "Vulqen",
+  "version": "0.8.4",
+  "description": "Vulqen, your focus companion on the desktop",
+  "main": "main.js",
+  "author": "Vulqen",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "selftest": "set VULQEN_SELFTEST=1&& electron .",
+    "dist": "electron-builder --win portable --x64",
+    "web": "node tools/build-web.js",
+    "deploy:web": "node tools/build-web.js && firebase deploy --only hosting --project veyra-companion",
+    "build:win": "node tools/build.js"
+  },
+  "devDependencies": {
+    "electron": "44.10.2",
+    "electron-builder": "26.18.0",
+    "qrcode-generator": "^1.4.4"
+  },
+  "build": {
+    "appId": "app.veyra.beta",
+    "productName": "Vulqen",
+    "files": [
+      "main.js",
+      "preload.js",
+      "native.js",
+      "integrations.js",
+      "review.js",
+      "team.js",
+      "media.js",
+      "quiet.js",
+      "agents.js",
+      "desktop.js",
+      "mail.js",
+      "oauth.json",
+      "renderer/**",
+      "!renderer/brand/png/**",
+      "build/tray.png",
+      "build/icon.png",
+      "!node_modules/koffi/build/koffi/!(win32_x64)/**",
+      "!node_modules/koffi/src/**",
+      "!node_modules/koffi/doc/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "msi",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Vulqen-beta.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Vulqen-Setup.exe",
+      "shortcutName": "Vulqen",
+      "uninstallDisplayName": "Vulqen",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "compression": "maximum",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Dastinio28",
+        "repo": "vulqen",
+        "releaseType": "release"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/koffi/build/koffi/win32_x64/**"
+    ],
+    "extraResources": [
+      {
+        "from": "extension",
+        "to": "extension",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "hook",
+        "to": "hook",
+        "filter": [
+          "vulqen-hook.exe",
+          "vulqen-watch.exe"
+        ]
+      }
+    ],
+    "msi": {
+      "oneClick": true,
+      "perMachine": true,
+      "artifactName": "Vulqen-Team.msi",
+      "shortcutName": "Vulqen",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "imapflow": "^1.0.191",
+    "koffi": "^2.16.4"
+  }
+}

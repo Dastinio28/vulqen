@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Vulqen</title>
+<style>
+:root{--ink:#262B4A;--ink-2:#565D84;--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+.card{position:absolute;inset:20px;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(80% 60% at 50% 30%,#FFFFFF 0%,#EEF1FF 45%,#D6DCF5 80%,#C4CBEE 100%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -30px 60px -40px rgba(80,92,170,.7),0 0 0 1px rgba(255,255,255,.8);
+  animation:in .7s var(--out) both}
+.card::before,.card::after{content:"";position:absolute;pointer-events:none;background:rgba(255,255,255,.7);filter:blur(26px)}
+.card::before{left:-12%;top:6%;width:52%;height:18%;transform:rotate(-16deg)}
+.card::after{right:-14%;bottom:24%;width:40%;height:10%;transform:rotate(12deg);background:rgba(255,255,255,.45)}
+.card.out{animation:out .5s ease both}
+@keyframes in{from{opacity:0;transform:scale(.92) translateY(14px)}}
+@keyframes out{to{opacity:0;transform:scale(1.04)}}
+canvas{position:relative;display:block;width:250px;height:250px;margin-top:34px}
+h1{position:relative;margin:2px 0 0;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-size:38px;font-weight:700;letter-spacing:-.03em;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .7s var(--out)}
+h1.on{opacity:1;transform:none}
+h1 .wordmark{display:block;height:30px;width:auto;margin:4px auto 0}
+.wordmark-c{--wm-l1:#3a3870;--wm-l2:#20203f;--wm-ls:#1a1840;--wm-lso:0.22;--wm-q1:#b0a9ff;--wm-q2:#6f66de;--wm-q3:#2b2676;--wm-q1o:1;--wm-q2o:1;--wm-q3o:1;--wm-qs:#1a1840;--wm-qso:0.26;--wm-qh:0.42}
+p{position:relative;margin:8px 0 0;height:20px;font-size:13.5px;font-weight:600;color:var(--ink-2);transition:opacity .25s ease}
+p.swap{opacity:0}
+.track{position:relative;width:190px;height:5px;margin-top:16px;border-radius:3px;background:rgba(38,43,74,.1);overflow:hidden}
+.track i{position:absolute;inset:0;background:linear-gradient(90deg,#3E6178,#8E9AD8);transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){.card,h1{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <canvas id="sv" aria-label="Vulqen"></canvas>
+  <h1 id="name"><!--wmc--><svg class="wordmark wordmark-c" viewBox="0 0 4336 770" role="img" aria-label="VULQEN" style="overflow:visible"><defs><linearGradient id="wmc1_lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="770"><stop offset="0" style="stop-color:var(--wm-l1);stop-opacity:1"/><stop offset="1" style="stop-color:var(--wm-l2);stop-opacity:1"/></linearGradient><filter id="wmc1_lf" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="18" stdDeviation="14" style="flood-color:var(--wm-ls);flood-opacity:var(--wm-lso)"/></filter><linearGradient id="wmc1_qg" gradientUnits="userSpaceOnUse" x1="2120" y1="40" x2="2800" y2="740"><stop offset="0" style="stop-color:var(--wm-q1);stop-opacity:var(--wm-q1o)"/><stop offset="0.45" style="stop-color:var(--wm-q2);stop-opacity:var(--wm-q2o)"/><stop offset="1" style="stop-color:var(--wm-q3);stop-opacity:var(--wm-q3o)"/></linearGradient><radialGradient id="wmc1_sp" cx=".5" cy=".5" r=".55" fx=".34" fy=".3"><stop offset="0" style="stop-color:#ddd8ff;stop-opacity:1"/><stop offset="0.55" style="stop-color:#7a70e6;stop-opacity:1"/><stop offset="1" style="stop-color:#3f37a8;stop-opacity:1"/></radialGradient><filter id="wmc1_b20" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20"/></filter><filter id="wmc1_b7" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="wmc1_b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path d="M325 577 95 35H0L325 770L650 35H555ZM850 35V505Q850 557 866.5 601Q883 645 914.5 677Q946 709 990 727Q1034 745 1088 745Q1142 745 1186 727Q1230 709 1261.5 677Q1293 645 1309.5 601Q1326 557 1326 505V35H1241V505Q1241 577 1202 621Q1163 665 1088 665Q1013 665 974 621Q935 577 935 505V35ZM1601 35V735H1961V655H1686V35ZM3098 735H3451V655H3098ZM3098 115H3451V35H3098ZM3098 395H3431V315H3098ZM3051 35V735H3136V35ZM4251 35V556L3721 0V735H3806V214L4336 770V35Z" fill="url(#wmc1_lg)" filter="url(#wmc1_lf)"/><path d="M2692.6 175.1A316.2 316.2 0 1 0 2772.2 385M2621 495L2758.5 632.5" fill="none" stroke="var(--wm-qs)" stroke-width="91.9" stroke-linecap="round" style="opacity:var(--wm-qso)" transform="translate(0 32)" filter="url(#wmc1_b20)"/><path d="M2692.6 175.1A316.2 316.2 0 1 0 2772.2 385M2621 495L2758.5 632.5" fill="none" stroke="url(#wmc1_qg)" stroke-width="87.5" stroke-linecap="round" /><path d="M2692.6 175.1A316.2 316.2 0 1 0 2772.2 385M2621 495L2758.5 632.5" fill="none" stroke="#ffffff" stroke-width="43.8" stroke-linecap="round" style="opacity:var(--wm-qh)" transform="translate(-5 -7)" filter="url(#wmc1_b7)"/><path d="M2692.6 175.1A316.2 316.2 0 1 0 2772.2 385M2621 495L2758.5 632.5" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity=".95" transform="translate(-11 -15)" filter="url(#wmc1_b2)"/><circle cx="2456" cy="385" r="60.2" fill="url(#wmc1_sp)"/><ellipse cx="2438" cy="363" rx="18" ry="12" fill="#fff" opacity=".85" transform="rotate(-30 2438 363)"/></svg><!--/wmc--></h1>
+  <p id="line" aria-live="polite">Polishing the glass</p>
+  <div class="track" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+</div>
+<script src="three.min.js"></script>
+<script src="vulqen.js"></script>
+<script src="splash.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "upm": 1000,
+ "cap_height": 700,
+ "stroke_O_h": 90.0,
+ "stroke_O_v": 85.0,
+ "Q_stroke": 87.5,
+ "O_box": [
+  40,
+  -10,
+  750,
+  710
+ ],
+ "Q_ring_box": [
+  35.0,
+  -10.0,
+  755.0,
+  710.0
+ ],
+ "E_box": [
+  80,
+  0,
+  480,
+  700
+ ],
+ "baseline_overshoot": -10,
+ "cap_overshoot": 10,
+ "kerning": {
+  "VU": 0,
+  "UL": 0,
+  "LQ": -30,
+  "QE": 0,
+  "EN": 0
+ },
+ "viewBox": [
+  4336.0,
+  770
+ ]
+}

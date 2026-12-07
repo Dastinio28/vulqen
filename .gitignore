@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.firebase/
+oauth.json
+hook/*.exe
+*.log
+progress.md
+task_plan*.md

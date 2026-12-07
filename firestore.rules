@@ -1,0 +1,58 @@
+rules_version = '2';
+// Vulqen: each sync space is a single document whose id is a 32+ character secret shared by QR code.
+// Knowing the id is the key; nobody can list spaces.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /spaces/{id} {
+      allow get: if id.size() >= 32 && id.size() <= 64;
+      allow create, update: if id.size() >= 32 && id.size() <= 64
+        && request.resource.data.keys().hasOnly(['data', 'v'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 400000;
+      allow list, delete: if false;
+    }
+
+    // Vulqen for Teams. The team id (24 chars) is the team code: knowing it lets anyone read the team.
+    // Admin writes use a hash chain: the doc stores keyHash = h(n); the next write must store h(n-1)
+    // (sha256(h(n-1)) == h(n)) and n - 1. Only the holder of the admin key can compute h(n-1).
+    function teamShape(d) {
+      return d.keys().hasOnly(['name', 'keyHash', 'n', 'created', 'policy', 'v'])
+        && d.keys().hasAll(['name', 'keyHash', 'n', 'created', 'policy', 'v'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 60
+        && d.keyHash is string && d.keyHash.size() == 64
+        && d.n is int
+        && d.created is int
+        && d.policy is map
+        && d.v is int;
+    }
+    match /teams/{teamId} {
+      allow get: if teamId.size() >= 20 && teamId.size() <= 40;
+      allow list, delete: if false;
+      allow create: if teamId.size() >= 20 && teamId.size() <= 40
+        && teamShape(request.resource.data)
+        && request.resource.data.n >= 1 && request.resource.data.n <= 100000;
+      allow update: if teamShape(request.resource.data)
+        && request.resource.data.n == resource.data.n - 1
+        && hashing.sha256(request.resource.data.keyHash).toHexString().lower() == resource.data.keyHash
+        && request.resource.data.created == resource.data.created;
+
+      // Weekly totals added by members' Vulqen with increments only. Nothing per person.
+      function numOk(d, k) {
+        return !(k in d) || d[k] is number;
+      }
+      match /weeks/{weekId} {
+        allow get, list: if teamId.size() >= 20;
+        allow create, update: if exists(/databases/$(db)/documents/teams/$(teamId))
+          && request.resource.data.keys().hasOnly(['members', 'focusMin', 'sessions', 'distract', 'blocked', 'breaks', 'h'])
+          && numOk(request.resource.data, 'members')
+          && numOk(request.resource.data, 'focusMin')
+          && numOk(request.resource.data, 'sessions')
+          && numOk(request.resource.data, 'distract')
+          && numOk(request.resource.data, 'blocked')
+          && numOk(request.resource.data, 'breaks')
+          && (!('h' in request.resource.data) || (request.resource.data.h is map && request.resource.data.h.size() <= 168));
+        allow delete: if false;
+      }
+    }
+  }
+}

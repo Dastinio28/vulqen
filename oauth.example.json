@@ -1,0 +1,5 @@
+{
+  "_note": "Copy to oauth.json and fill in your own OAuth desktop client IDs. oauth.json is gitignored.",
+  "google": { "clientId": "", "clientSecret": "" },
+  "microsoft": { "clientId": "" }
+}

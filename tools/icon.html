@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}</style>
+<canvas id="c" width="1024" height="1024"></canvas>
+<script src="../renderer/three.min.js"></script>
+<script src="../renderer/vulqen.js"></script>
+<script>
+/* Renders Vulqen herself as the app logo (transparent PNG, 1024 px) */
+const T = THREE, { Vulqen, makeEnv } = VulqenKit;
+const r = new T.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(1024, 1024, false); r.outputEncoding = T.sRGBEncoding; r.setClearColor(0, 0);
+const sc = new T.Scene(); sc.environment = makeEnv(r);
+sc.add(new T.HemisphereLight(0xffffff, 0x7f88c4, 0.34));
+const k = new T.DirectionalLight(0xffffff, 0.6); k.position.set(-2.5, 3.5, 4); sc.add(k);
+const m = new T.DirectionalLight(0xffffff, 0.45); m.position.set(1.5, 2, -4); sc.add(m);
+const v = new Vulqen(); sc.add(v.world);
+v.life = false; v.shadowOn = false; v.nextBlink = 1e9;
+v.override = { note: 0, bobAmp: 0, sway: 0, yaw: -0.16, tiltX: 0.05, ringSpd: 0, mote: 0, blush: 0.6 };
+window.render = (opts) => {
+  const o = Object.assign({ z: 5.75, ring: 0.55, planet: 1.8, look: [0.1, 0.06] }, opts || {});
+  const cam = new T.PerspectiveCamera(27, 1, 0.1, 50); cam.position.set(0, 0.02, o.z); cam.lookAt(0, -0.02, 0);
+  if (o.tint) v.setTint(o.tint);
+  v.lookT.set(o.look[0], o.look[1]); v.look.set(o.look[0], o.look[1]);
+  for (let i = 0; i < 90; i++) v.update(1 / 60, 50 + i / 60);
+  v.ringA.rotation.z = o.ring; v.planets[0].scale.setScalar(o.planet);
+  v.hands.forEach((h) => (h.visible = false));
+  v.motes.forEach((p) => (p.m.visible = false));
+  r.render(sc, cam);
+  return r.domElement.toDataURL("image/png");
+};
+</script>

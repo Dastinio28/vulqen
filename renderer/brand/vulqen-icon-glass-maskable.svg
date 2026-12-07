@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
+<clipPath id="bc"><rect width="1024" height="1024" rx="0"/></clipPath>
+<radialGradient id="bbg" cx=".5" cy=".18" r=".95"><stop offset="0" style="stop-color:#4f4ca3;stop-opacity:1"/><stop offset="0.55" style="stop-color:#2a2952;stop-opacity:1"/><stop offset="1" style="stop-color:#17162d;stop-opacity:1"/></radialGradient>
+<linearGradient id="bsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#fff;stop-opacity:0.16"/><stop offset="0.45" style="stop-color:#fff;stop-opacity:0"/></linearGradient>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="260" y1="250" x2="780" y2="780"><stop offset="0" style="stop-color:#ffffff;stop-opacity:0.96"/><stop offset="0.5" style="stop-color:#cfcaff;stop-opacity:0.9"/><stop offset="1" style="stop-color:#7d74e6;stop-opacity:0.88"/></linearGradient>
+<radialGradient id="bsp" cx=".5" cy=".5" r=".55" fx=".34" fy=".3"><stop offset="0" style="stop-color:#d8d3ff;stop-opacity:1"/><stop offset="0.55" style="stop-color:#7a70e6;stop-opacity:1"/><stop offset="1" style="stop-color:#3f37a8;stop-opacity:1"/></radialGradient>
+<filter id="bb18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter><filter id="bb6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter><filter id="bb2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+<g clip-path="url(#bc)"><rect width="1024" height="1024" fill="url(#bbg)"/><rect width="1024" height="1024" fill="url(#bsh)"/><g transform="translate(512 512) scale(0.774) translate(-512 -512)">
+    <path d="M705.3 340.6A258.2 258.2 0 1 0 770.2 512M646.7 601.7L759 714.1" fill="none" stroke="#07061a" stroke-width="75" stroke-linecap="round" opacity=".6" transform="translate(0 26)" filter="url(#bb18)"/>
+    <path d="M705.3 340.6A258.2 258.2 0 1 0 770.2 512M646.7 601.7L759 714.1" fill="none" stroke="url(#bg)" stroke-width="71.4" stroke-linecap="round" />
+    <path d="M705.3 340.6A258.2 258.2 0 1 0 770.2 512M646.7 601.7L759 714.1" fill="none" stroke="#ffffff" stroke-width="35.7" stroke-linecap="round" opacity=".55" transform="translate(-4 -6)" filter="url(#bb6)"/>
+    <path d="M705.3 340.6A258.2 258.2 0 1 0 770.2 512M646.7 601.7L759 714.1" fill="none" stroke="#ffffff" stroke-width="11.4" stroke-linecap="round" opacity=".95" transform="translate(-9 -12)" filter="url(#bb2)"/>
+    <circle cx="512" cy="512" r="49.2" fill="url(#bsp)"/>
+    <ellipse cx="497" cy="494" rx="15" ry="10" fill="#fff" opacity=".85" transform="rotate(-30 497 494)"/></g>
+</g></svg>

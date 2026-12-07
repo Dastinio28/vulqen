@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Vulqen</title>
+<meta name="description" content="Vulqen keeps today's tasks, a focus timer and your week in one calm place. Pair it with Vulqen for Windows.">
+<meta name="theme-color" content="#E9ECFA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vulqen">
+<meta property="og:title" content="Vulqen">
+<meta property="og:description" content="Your focus companion: today's tasks, a focus timer and your week.">
+<meta property="og:image" content="https://vulqen.web.app/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-focus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6178"/><stop offset="1" stop-color="#8E9AD8"/></linearGradient>
+    <linearGradient id="g-done" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F7666"/><stop offset="1" stop-color="#8CC7B0"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="titlebar desk-only">
+  <div class="tb-brand"><!--wm--><svg viewBox="0 0 4336 770" class="wordmark" role="img" aria-label="VULQEN"><path fill="currentColor" d="M325 577 95 35H0L325 770L650 35H555ZM850 35V505Q850 557 866.5 601Q883 645 914.5 677Q946 709 990 727Q1034 745 1088 745Q1142 745 1186 727Q1230 709 1261.5 677Q1293 645 1309.5 601Q1326 557 1326 505V35H1241V505Q1241 577 1202 621Q1163 665 1088 665Q1013 665 974 621Q935 577 935 505V35ZM1601 35V735H1961V655H1686V35ZM3098 735H3451V655H3098ZM3098 115H3451V35H3098ZM3098 395H3431V315H3098ZM3051 35V735H3136V35ZM4251 35V556L3721 0V735H3806V214L4336 770V35Z"/><path d="M2692.6 175.1A316.2 316.2 0 1 0 2772.2 385M2621 495L2758.5 632.5" fill="none" stroke="currentColor" stroke-width="87.5" stroke-linecap="round"/><circle cx="2456" cy="385" r="60.2" fill="#756fe0"/></svg><!--/wm--></div>
+  <div class="tb-ctl">
+    <button type="button" id="w-min" aria-label="Minimize"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.1"/></svg></button>
+    <button type="button" id="w-max" aria-label="Maximize"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></button>
+    <button type="button" id="w-close" class="x" aria-label="Close the window"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.1"/></svg></button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="plinth">
+      <canvas id="hubv" aria-label="Vulqen"></canvas>
+      <p class="voice" id="voice" aria-live="polite">Hi. I'm on your desktop.</p>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <span class="nav-ind" id="nav-ind" aria-hidden="true"></span>
+      <button type="button" data-view="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2L10 3.8l6.5 5.4V16a.8.8 0 0 1-.8.8h-3.4v-4.6H7.7v4.6H4.3a.8.8 0 0 1-.8-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Home</button>
+      <button type="button" data-view="focus"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11.2" r="5.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 8.3v3.1l2 1.3M8.4 3.4h3.2M10 3.4v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Focus</button>
+      <button type="button" data-view="tasks"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.8 6.1l1.4 1.4 2.6-2.7M3.8 12.6l1.4 1.4 2.6-2.7M10.4 6.4h6M10.4 12.9h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tasks<b class="count" id="nav-left" hidden></b></button>
+      <button type="button" data-view="agents" class="desk-only"><svg viewBox="0 0 20 20" aria-hidden="true" class="robot" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="ant" d="M10 2.4v2.5"/><circle class="ant" cx="10" cy="2.2" r=".95"/><rect x="4.3" y="5" width="11.4" height="9.6" rx="3.1"/><path d="M2.7 8.6v3M17.3 8.6v3"/><circle class="eye" cx="7.7" cy="9.4" r="1.15"/><circle class="eye" cx="12.3" cy="9.4" r="1.15"/><path class="mouth" d="M8.2 12.3h3.6"/></svg>Agents<b class="count" id="nav-agents" hidden></b></button>
+      <button type="button" data-view="mail" class="desk-only"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2.8" y="4.6" width="14.4" height="10.8" rx="2"/><path d="M3.4 5.6l6.6 5 6.6-5" stroke-linecap="round"/></svg>Mail and calendar<b class="count" id="nav-mail" hidden></b></button>
+      <button type="button" data-view="review" class="desk-only"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 13v-2.4M10 13V7.4M13.5 13V9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Your week</button>
+      <button type="button" data-view="vulqen"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="10" cy="10.4" rx="7.8" ry="2.6" fill="none" stroke="currentColor" stroke-width="1.3" transform="rotate(-18 10 10)"/></svg><span class="desk-only">Size and look</span><span class="web-only">Look</span></button>
+      <button type="button" data-view="behavior" class="desk-only"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.2" width="14" height="5.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.3" cy="6.8" r="1.4" fill="currentColor"/><rect x="3" y="10.8" width="14" height="5.2" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.7" cy="13.4" r="1.4" fill="currentColor"/></svg>Behavior</button>
+      <button type="button" data-view="team" class="desk-only"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.2" cy="7.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13.6" cy="8.2" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.8 15.6c.6-2.4 2.3-3.6 4.4-3.6s3.8 1.2 4.4 3.6M11.6 12.4c.6-.3 1.3-.4 2-.4 1.8 0 3.1 1 3.6 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Team</button>
+      <button type="button" data-view="phone" class="desk-only"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.6" width="9" height="14.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 14.6h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Phone and sharing</button>
+    </nav>
+    <div class="side-foot desk-only">
+      <div class="update-row" id="update-row" hidden><span id="update-l">Update ready</span><button type="button" class="btn primary" id="update-go">Restart</button></div>
+      <div class="awake-row">
+        <span id="awake-l">Vulqen is awake</span>
+        <button type="button" class="switch" role="switch" aria-checked="true" id="awake" aria-labelledby="awake-l"><i></i></button>
+      </div>
+      <button type="button" class="cmdk" id="cmdk-open"><span>Search and commands</span><kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <p class="fine" id="foot-key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> shows or hides her</p>
+      <div class="foot-row"><span class="fine" id="version">Beta</span><button type="button" class="link" id="quit">Quit Vulqen</button></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- HOME -->
+    <section class="view" data-view="home" aria-labelledby="h-greet">
+      <header class="v-head">
+        <p class="date" id="h-date"></p>
+        <h1 id="h-greet">Hello.</h1>
+        <p class="lede" id="h-status"></p>
+      </header>
+      <div class="grid home">
+        <article class="pane next" id="next-pane" aria-labelledby="nx-label">
+          <div class="nx-main">
+            <p class="nx-k" id="nx-label">Next up</p>
+            <div class="nx-row"><button type="button" class="tcheck nx-check" id="nx-done" role="checkbox" aria-checked="false" aria-label="Mark it done"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.4l2.6 2.5L11 4.3"/></svg></button><h2 id="nx-text">Nothing next</h2></div>
+            <p class="nx-meta" id="nx-meta"></p>
+          </div>
+          <div class="nx-acts">
+            <button type="button" class="btn ghost" id="nx-later">Later</button>
+            <button type="button" class="btn primary" id="nx-start">Start 25 min</button>
+          </div>
+          <p class="nx-slot desk-only" id="nx-slot" hidden></p>
+        </article>
+        <article class="pane week">
+          <header class="p-head"><h2>Focus this week</h2><p class="figure"><b id="wk-total">0</b><span>min</span></p></header>
+          <div class="tubes" id="tubes"></div>
+          <p class="note" id="wk-note"></p>
+        </article>
+        <article class="pane now">
+          <header class="p-head"><h2 id="now-title">Focus now</h2></header>
+          <div id="now-idle">
+            <div class="chips" id="quick-chips" role="group" aria-label="Focus length">
+              <button type="button" class="chip" data-min="15">15</button><button type="button" class="chip" data-min="25">25</button><button type="button" class="chip" data-min="50">50</button><button type="button" class="chip" data-min="90">90</button>
+            </div>
+            <button type="button" class="btn primary block" id="quick-start">Start a 25-min focus</button>
+          </div>
+          <div id="now-run" hidden>
+            <p class="clock" id="now-clock">25:00</p>
+            <div class="prog"><i id="now-prog"></i></div>
+            <button type="button" class="btn block" id="now-stop">Stop the focus</button>
+          </div>
+        </article>
+        <article class="pane today">
+          <header class="p-head"><h2>Today's tasks</h2></header>
+          <div class="today-row">
+            <svg class="big-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="prg" id="h-ring"/></svg>
+            <div class="today-txt"><p class="figure"><b id="h-done">0</b><span>of <i id="h-total">0</i> done</span></p><button type="button" class="link" data-go="tasks">Open the list</button></div>
+          </div>
+        </article>
+        <article class="pane day desk-only" id="day-pane">
+          <header class="p-head"><h2>Your day</h2><div class="day-key" aria-hidden="true"><span class="k-f">Focus</span><span class="k-b">Break</span><span class="k-d">Distraction</span></div></header>
+          <div class="day-strip" id="day-strip" role="img" aria-label="Today's focus, breaks and distractions"></div>
+          <div class="day-ax" id="day-ax" aria-hidden="true"></div>
+          <p class="note" id="day-note"></p>
+        </article>
+        <article class="pane win-pane web-only" id="win-pane">
+          <img class="win-logo" src="logo.png" alt="" width="56" height="56">
+          <div class="win-txt">
+            <h2>Vulqen for Windows</h2>
+            <p class="muted">On a PC she sits in a corner of your screen, holds your list and keeps distractions away while you focus.</p>
+            <p class="fine">Free beta for Windows 10 and 11. If SmartScreen appears, choose More info, then Run anyway.</p>
+          </div>
+          <a class="btn primary" id="win-dl" href="https://github.com/Dastinio28/vulqen/releases/latest/download/Vulqen-Setup.exe" rel="noopener">Download for Windows</a>
+        </article>
+        <article class="pane link-pane web-only" id="link-pane">
+          <header class="p-head"><h2 id="link-title">Your PC</h2></header>
+          <p class="muted" id="link-text">Have Vulqen on Windows? Open her app, go to Phone and sharing, then scan the code with this phone. Your tasks and focus will follow you.</p>
+          <button type="button" class="link" id="link-off" hidden>Stop syncing with my PC</button>
+        </article>
+        <article class="pane streak">
+          <div class="st"><p class="figure"><b id="h-streak">0</b><span id="h-streak-u">days in a row</span></p></div>
+          <div class="st"><p class="figure"><b id="h-sessions">0</b><span>focus sessions today</span></p></div>
+          <div class="st"><p class="figure"><b id="h-checked">0</b><span>tasks checked today</span></p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+    <section class="view" data-view="focus" aria-labelledby="f-title">
+      <header class="v-head">
+        <h1 id="f-title">How long is one focus?</h1>
+        <p class="lede desk-only">Turn the dial. Vulqen holds the timer while you work and notices when a distracting site comes up.</p><p class="lede web-only">Turn the dial. Vulqen holds the timer while you work.</p>
+      </header>
+      <div class="grid focus">
+        <article class="pane dial-pane">
+          <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Focus length in minutes" aria-valuemin="5" aria-valuemax="120" aria-valuenow="25">
+            <svg viewBox="0 0 340 340" id="dial-svg" aria-hidden="true">
+              <g id="dial-ticks"></g>
+              <circle cx="170" cy="170" r="124" class="d-rim"/>
+              <circle cx="170" cy="170" r="124" class="d-trk"/>
+              <circle cx="170" cy="170" r="124" class="d-arc" id="dial-arc"/>
+              <circle cx="170" cy="170" r="98" class="d-face"/>
+              <g id="dial-knob"><circle r="17" class="d-knob"/><circle r="5" class="d-knob-c"/></g>
+            </svg>
+            <div class="dial-read"><b id="dial-v">25</b><span>minutes</span></div>
+          </div>
+          <div class="presets" id="presets" role="group" aria-label="Presets">
+            <button type="button" data-min="15"><b>15</b>Sprint</button>
+            <button type="button" data-min="25"><b>25</b>Classic</button>
+            <button type="button" data-min="50"><b>50</b>Deep work</button>
+            <button type="button" data-min="90"><b>90</b>Long haul</button>
+          </div>
+        </article>
+        <div class="stack">
+          <article class="pane">
+            <header class="p-head"><h2>Start</h2></header>
+            <div id="f-idle">
+              <p class="muted" id="f-ends">Ends at 00:00 if you start now.</p>
+              <button type="button" class="btn primary block" id="f-start">Start a 25-min focus</button>
+            </div>
+            <div id="f-run" hidden>
+              <p class="clock" id="f-clock">25:00</p>
+              <div class="prog"><i id="f-prog"></i></div>
+              <button type="button" class="btn block" id="f-stop">Stop the focus</button>
+            </div>
+          </article>
+          <article class="pane">
+            <header class="p-head"><h2>Breaks</h2></header>
+            <p class="muted">Length of the break after each focus</p>
+            <div class="seg" id="seg-break" role="radiogroup" aria-label="Break length">
+              <button type="button" role="radio" data-v="5">5 min</button><button type="button" role="radio" data-v="10">10 min</button><button type="button" role="radio" data-v="15">15 min</button><button type="button" role="radio" data-v="20">20 min</button>
+            </div>
+            <p class="muted chain-l desk-only">Focus sessions in a row</p>
+            <div class="seg desk-only" id="seg-chain" role="radiogroup" aria-label="Focus sessions in a row">
+              <button type="button" role="radio" data-v="1">1</button><button type="button" role="radio" data-v="2">2</button><button type="button" role="radio" data-v="3">3</button><button type="button" role="radio" data-v="4">4</button>
+            </div>
+            <p class="fine desk-only" id="chain-note">One at a time.</p>
+            <div class="row-tog">
+              <div><b id="ab-l">Start the break on its own</b><small>Off: Vulqen asks first</small></div>
+              <button type="button" class="switch" role="switch" data-set="autoBreak" aria-labelledby="ab-l"><i></i></button>
+            </div>
+            <div class="row-tog desk-only">
+              <div><b id="acb-l">Active breaks</b><small>She walks you through looking far away, stretching and drinking water</small></div>
+              <button type="button" class="switch" role="switch" data-set="activeBreaks" aria-labelledby="acb-l"><i></i></button>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid two desk-only">
+        <article class="pane quiet-pane">
+          <header class="p-head"><h2 id="q-l">Quiet during a focus</h2><button type="button" class="switch" role="switch" data-set="quiet" aria-labelledby="q-l"><i></i></button></header>
+          <p class="muted">These apps can't send you notifications while a focus runs. They come back as they were when it ends.</p>
+          <div class="qa-grid" id="quiet-apps" role="group" aria-label="Apps kept quiet"></div>
+          <details class="more" id="quiet-more-d"><summary>Other apps on this PC</summary><div class="qa-grid" id="quiet-more"></div></details>
+          <p class="fine">In Chrome or Edge, the sites go quiet through the Vulqen extension (see Behavior).</p>
+        </article>
+        <article class="pane music-pane">
+          <header class="p-head"><h2 id="mu-l">Music</h2><button type="button" class="btn" id="mu-play" disabled>Play</button></header>
+          <p class="muted">Play or pause your playlist from Vulqen's bar, whenever you like, focus or not. It never starts on its own, and music apps and sites never count as distractions.</p>
+          <p class="fine mu-how">Pick your service, copy a playlist link there (Share, then Copy link) and come back: Vulqen takes it.</p>
+          <div class="svc" id="mu-svc"></div>
+          <div class="mu-clip" id="mu-clip" hidden><span id="mu-clip-t"></span><button type="button" class="btn primary" id="mu-clip-use">Use it</button></div>
+          <form class="copy-row" id="mu-form" autocomplete="off"><input id="mu-url" maxlength="2000" placeholder="Or paste a playlist link here" aria-label="Playlist link"><button type="button" class="btn" id="mu-paste">Paste</button></form>
+          <p class="fine" id="mu-st">No playlist linked yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" data-view="tasks" aria-labelledby="t-title">
+      <header class="v-head">
+        <h1 id="t-title">Today's tasks</h1>
+        <p class="lede desk-only">The same list Vulqen holds on your desktop. Check one here and she celebrates there.</p><p class="lede web-only">Your list for today. Linked to your PC, it's the same list Vulqen holds there.</p>
+      </header>
+      <article class="pane tasklist">
+        <form id="t-add" autocomplete="off"><input id="t-new" maxlength="120" placeholder="Add a task and press Enter" aria-label="New task"><button type="submit" class="btn primary">Add</button></form>
+        <ul id="t-list"></ul>
+        <details class="t-later" id="t-later" hidden><summary id="t-later-s">Tomorrow</summary><ul id="t-later-list"></ul></details>
+        <footer class="t-foot"><span id="t-count">0 of 0 done</span><button type="button" class="btn ghost" id="t-clear">Clear completed</button></footer>
+      </article>
+      <article class="pane wrap-pane desk-only">
+        <header class="p-head"><h2>Evening wrap-up</h2><button type="button" class="btn ghost" id="wrap-now">Wrap up now</button></header>
+        <p class="muted">At this time Vulqen sums up your day. Each task left goes to tomorrow, leaves the list or stays.</p>
+        <div class="chips" id="wrap-at" role="radiogroup" aria-label="Wrap-up time">
+          <button type="button" class="chip" role="radio" data-v="">Off</button><button type="button" class="chip" role="radio" data-v="17:30">17:30</button><button type="button" class="chip" role="radio" data-v="18:30">18:30</button><button type="button" class="chip" role="radio" data-v="19:30">19:30</button><button type="button" class="chip" role="radio" data-v="21:00">21:00</button>
+        </div>
+      </article>
+      <article class="pane int-pane desk-only">
+        <header class="p-head"><h2>Tasks from your apps</h2><button type="button" class="btn ghost" id="int-sync">Sync now</button></header>
+        <p class="muted">Open tasks assigned to you show up in today's list. Check one here and it's closed there too. Tokens stay on this PC, encrypted by Windows.</p>
+        <div class="int-list" id="int-list"></div>
+      </article>
+    </section>
+
+    <!-- AGENTS -->
+    <section class="view desk-only" data-view="agents" aria-labelledby="a-title">
+      <header class="v-head">
+        <h1 id="a-title">Your AI agents</h1>
+        <p class="lede">Your conversations of the last hour with Claude Code, Codex, ChatGPT, Claude, DeepSeek and Grok, by title, most urgent first. Pick one to see its turns and how long it waited for you. An hour after it was last used, a conversation leaves.</p>
+      </header>
+      <div class="ag-legend" id="ag-legend" aria-label="What the colours mean"></div>
+      <div class="grid agents">
+        <article class="pane cv-pane">
+          <header class="p-head">
+            <h2>Conversations</h2>
+            <div class="seg cv-view" role="radiogroup" aria-label="Show as"><button type="button" role="radio" data-cvv="board" aria-checked="true">Board</button><button type="button" role="radio" data-cvv="projects" aria-checked="false">By project</button></div>
+            <button type="button" class="link" id="cv-readall" hidden>Mark all as viewed</button>
+          </header>
+          <div class="cv-filter" role="group" aria-label="Show">
+            <button type="button" class="chip on" data-cvf="all">All</button>
+            <button type="button" class="chip" data-cvf="claude">Claude Code</button>
+            <button type="button" class="chip" data-cvf="codex">Codex</button>
+            <button type="button" class="chip" data-cvf="chats">Chat assistants</button>
+          </div>
+          <div class="board" id="cv-board"></div>
+          <div class="projects" id="cv-projects" hidden></div>
+        </article>
+        <article class="pane cv-sheet" id="cv-sheet" aria-live="polite"></article>
+        <div class="stack">
+          <article class="pane conn" id="conn-claude">
+            <div class="conn-row"><span class="c-ico logo" data-brand="claude"></span><div class="c-txt"><b>Claude Code</b><small class="c-st">Not connected</small></div><button type="button" class="btn" data-conn="claude">Connect</button></div>
+            <p class="fine">Adds Vulqen hooks to your Claude Code settings. A copy of the file is kept next to it.</p>
+          </article>
+          <article class="pane conn" id="conn-codex">
+            <div class="conn-row"><span class="c-ico logo" data-brand="codex"></span><div class="c-txt"><b>Codex</b><small class="c-st">Not connected</small></div><button type="button" class="btn" data-conn="codex">Connect</button></div>
+            <p class="fine">Vulqen reads Codex's own list of threads, read only: nothing is installed in Codex and its settings stay as they are. Works with the Codex app, Codex in the ChatGPT app and the Codex CLI.</p>
+          </article>
+          <article class="pane conn" id="conn-chatgpt">
+            <div class="conn-row"><span class="c-ico logo" data-brand="chatgpt"></span><div class="c-txt"><b>ChatGPT, Claude, DeepSeek, Grok</b><small class="c-st">Not connected</small></div><button type="button" class="btn" data-conn="desk">Connect</button></div>
+            <p class="fine">Their desktop apps on this PC, and their sites in Chrome or Edge with the Vulqen extension. Vulqen sees when an answer ends and the chat's title, never what you wrote or what the assistant answered. Codex tasks show up through Codex, Claude Code through Claude Code.</p>
+            <p class="fine conn-sub"><b>In the browser</b> <span id="chat-ext-st">Needs the Vulqen extension</span> <button type="button" class="link" id="chat-btn">Set up</button></p>
+            <div class="setup" id="chat-setup" hidden></div>
+          </article>
+          <article class="pane conn" id="conn-cli">
+            <div class="conn-row"><span class="c-ico logo" data-brand="cli"></span><div class="c-txt"><b>Any command</b><small class="c-st">Not installed</small></div><button type="button" class="btn" data-conn="cli">Install</button></div>
+            <p class="fine">Type <kbd>vulqen run</kbd> before a long command, like <kbd>vulqen run npm test</kbd>. Its planet stays up while it runs. Open a new terminal after installing.</p>
+          </article>
+          <article class="pane">
+            <div class="row-tog"><div><b id="agb-l">Tell me when an agent needs me</b><small>A bubble when one waits, finishes or fails</small></div><button type="button" class="switch" role="switch" data-set="agentBubbles" aria-labelledby="agb-l"><i></i></button></div>
+            <div class="row-tog"><div><b id="agp-l">Answer Claude Code from Vulqen</b><small>Allow once or Deny when it asks for a permission. When you're in its window, it asks there.</small></div><button type="button" class="switch" role="switch" data-set="agentPerms" aria-labelledby="agp-l"><i></i></button></div>
+            <div class="row-tog"><div><b id="agt-l">Windows notification when I'm away</b><small>When Vulqen is asleep or closed</small></div><button type="button" class="switch" role="switch" data-set="agentToast" aria-labelledby="agt-l"><i></i></button></div>
+            <p class="fine" id="ag-port"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- YOUR WEEK -->
+    <section class="view desk-only" data-view="mail" aria-labelledby="m-title">
+      <header class="v-head">
+        <h1 id="m-title">Mail and calendar</h1>
+        <p class="lede">Unread mail from all your inboxes and what's coming up, in one place. Vulqen tells you when a mail arrives (after a focus, never during one) and a few minutes before each event. Read only: nothing is sent, moved or marked as read.</p>
+      </header>
+      <div class="ml-grid">
+        <article class="pane ml-inbox">
+          <header class="ml-h"><h2>Unread</h2><span class="ml-n" id="ml-n"></span><button type="button" class="link" id="ml-refresh">Refresh</button></header>
+          <div class="ml-list" id="ml-list"></div>
+        </article>
+        <article class="pane ml-agenda">
+          <header class="ml-h"><h2>Coming up</h2></header>
+          <div class="ml-events" id="ml-events"></div>
+        </article>
+        <div class="stack">
+          <article class="pane ml-acc">
+            <h2>Accounts</h2>
+            <div id="ml-accounts"></div>
+            <div class="ml-add" role="group" aria-label="Add an account">
+              <button type="button" class="ml-btn" data-ml="google"><span class="logo" data-brand="gmail"></span><b>Google</b><small>Gmail and Google Calendar</small></button>
+              <button type="button" class="ml-btn" data-ml="microsoft"><span class="logo" data-brand="outlook"></span><b>Outlook</b><small>The Outlook app or outlook.com: Hotmail, Live, Microsoft 365</small></button>
+              <button type="button" class="ml-btn" data-ml="imap"><span class="logo" data-brand="mail"></span><b>Other email</b><small>Yahoo, iCloud, Orange, Free, GMX…</small></button>
+              <button type="button" class="ml-btn" data-ml="ics"><span class="logo" data-brand="calendar"></span><b>Calendar link</b><small>Any calendar, by its iCal address</small></button>
+            </div>
+            <form class="ml-form" id="ml-imap" hidden autocomplete="off">
+              <label>Email address<input type="email" name="email" required spellcheck="false"></label>
+              <label>App password<input type="password" name="password" required spellcheck="false"></label>
+              <p class="fine" id="ml-imap-help">Your mail provider gives an app password for apps like Vulqen. It is not your usual password.</p>
+              <details><summary>Server (only if Vulqen can't find it)</summary><label>IMAP server<input name="host" placeholder="imap.example.com" spellcheck="false"></label><label>Port<input name="port" inputmode="numeric" placeholder="993"></label></details>
+              <div class="ml-row"><button type="submit" class="btn">Connect</button><button type="button" class="link" data-ml-cancel>Cancel</button></div>
+            </form>
+            <form class="ml-form" id="ml-ics" hidden autocomplete="off">
+              <label>Calendar link<input name="url" required placeholder="https://… or webcal://…" spellcheck="false"></label>
+              <label>Name <small>(optional)</small><input name="name" placeholder="Work, School…"></label>
+              <ul class="fine ml-how">
+                <li><b>Google Calendar</b>: Settings, pick the calendar, Integrate calendar, <i>Secret address in iCal format</i>.</li>
+                <li><b>Outlook</b>: Settings, Calendar, Shared calendars, Publish a calendar, <i>ICS</i> link.</li>
+                <li><b>iCloud</b>: share the calendar as Public, copy the link.</li>
+              </ul>
+              <div class="ml-row"><button type="submit" class="btn">Add</button><button type="button" class="link" data-ml-cancel>Cancel</button></div>
+            </form>
+            <p class="fine ml-note" id="ml-note" hidden></p>
+          </article>
+          <article class="pane ml-alerts">
+            <h2>Alerts</h2>
+            <div class="ml-sw"><span id="ma-l">A bubble when a mail arrives</span><button type="button" class="switch" role="switch" data-set="mailAlerts" aria-labelledby="ma-l"><i></i></button></div>
+            <div class="ml-sw"><span id="mf-l">Even during a focus</span><button type="button" class="switch" role="switch" data-set="mailInFocus" aria-labelledby="mf-l"><i></i></button></div>
+            <div class="ml-sw"><span>Remind me before an event</span><span class="inline-seg" id="seg-remind" role="radiogroup" aria-label="Minutes before an event"><button type="button" role="radio" data-v="0">Off</button><button type="button" role="radio" data-v="5">5</button><button type="button" role="radio" data-v="10">10</button><button type="button" role="radio" data-v="15">15</button><button type="button" role="radio" data-v="30">30</button></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="view desk-only" data-view="review" aria-labelledby="r-title">
+      <header class="v-head">
+        <div class="r-nav"><button type="button" class="r-arrow" id="r-prev" aria-label="The week before"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="date" id="r-range"></p><button type="button" class="r-arrow" id="r-next" aria-label="The week after"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <h1 id="r-title">Your week</h1>
+        <p class="lede">Worked out on this PC from your focus sessions and the distractions Vulqen caught. None of it leaves your PC.</p>
+      </header>
+      <div class="grid review">
+        <article class="pane r-heat">
+          <header class="p-head"><h2>When you focused</h2><span class="fine">minutes in each hour</span></header>
+          <div class="heatmap" id="r-heat" role="img" aria-label="Focus minutes by day and hour"></div>
+        </article>
+        <article class="pane r-figs">
+          <div class="st"><p class="figure"><b id="r-total">0</b><span>min of focus</span></p><small id="r-trend"></small></div>
+          <div class="st"><p class="figure"><b id="r-sessions">0</b><span>sessions</span></p><small id="r-avg"></small></div>
+          <div class="st"><p class="figure"><b id="r-dis">0</b><span>distractions caught</span></p><small id="r-top"></small></div>
+        </article>
+        <article class="pane r-tips">
+          <header class="p-head"><h2>For next week</h2></header>
+          <ol class="tips" id="r-tips"></ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- SIZE AND LOOK -->
+    <section class="view" data-view="vulqen" aria-labelledby="v-title">
+      <header class="v-head">
+        <h1 id="v-title"><span class="desk-only">Size and look</span><span class="web-only">Look</span></h1>
+        <p class="lede desk-only">Drag the handle or the slider. Vulqen changes on your desktop at the same time.</p><p class="lede web-only">Her glass, and how lively she is in the app.</p>
+      </header>
+      <article class="pane dio-pane desk-only">
+        <div class="diorama" id="dio">
+          <div class="d-win" aria-hidden="true"><div class="d-bar"><i></i><i></i><i></i></div><div class="d-lines"><i style="width:62%"></i><i style="width:84%"></i><i style="width:71%"></i><i style="width:40%"></i><i style="width:77%"></i><i style="width:55%"></i></div></div>
+          <div class="d-task" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+          <div class="d-vulqen" id="d-vulqen">
+            <canvas id="dv" aria-label="Vulqen at actual size"></canvas>
+            <span class="d-size" id="d-size">96 px</span>
+            <button type="button" class="d-grip" id="d-grip" aria-label="Resize Vulqen"></button>
+          </div>
+          <p class="d-note" aria-hidden="true">actual size<svg viewBox="0 0 60 30"><path d="M2 6c18 0 34 4 50 18M44 23l9 2-2-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+        </div>
+        <div class="size-row">
+          <label for="size" class="sr">Vulqen's size in pixels</label>
+          <input type="range" id="size" min="64" max="200" step="4" value="96">
+          <output id="size-v" for="size">96 px</output>
+        </div>
+        <div class="chips size-chips" id="size-chips" role="group" aria-label="Size presets">
+          <button type="button" class="chip" data-size="72">Small</button><button type="button" class="chip" data-size="96">Medium</button><button type="button" class="chip" data-size="136">Large</button><button type="button" class="chip" data-size="180">Huge</button>
+        </div>
+      </article>
+      <div class="grid two">
+        <article class="pane">
+          <header class="p-head"><h2>Glass color</h2></header>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Glass color"></div>
+        </article>
+        <article class="pane">
+          <header class="p-head"><h2>Presence</h2></header>
+          <div class="row-tog"><div><b id="ef-l"><span class="desk-only">Eyes follow the cursor</span><span class="web-only">Eyes follow your finger or cursor</span></b></div><button type="button" class="switch" role="switch" data-set="eyesFollow" aria-labelledby="ef-l"><i></i></button></div>
+          <div class="row-tog"><div><b id="il-l">Little moves on her own</b><small>Stretches, waves, looks around</small></div><button type="button" class="switch" role="switch" data-set="idleLife" aria-labelledby="il-l"><i></i></button></div>
+          <div class="row-tog web-only"><div><b id="cf-l">Confetti when you finish</b></div><button type="button" class="switch" role="switch" data-set="confetti" aria-labelledby="cf-l"><i></i></button></div>
+          <div class="row-tog desk-only"><div><b id="ot-l">Stay above other windows</b></div><button type="button" class="switch" role="switch" data-set="onTop" aria-labelledby="ot-l"><i></i></button></div>
+        </article>
+      </div>
+      <div class="grid two">
+        <article class="pane theme-pane">
+          <header class="p-head"><h2>Appearance</h2></header>
+          <div class="seg" id="seg-theme" role="radiogroup" aria-label="Appearance">
+            <button type="button" role="radio" data-v="time">By time of day</button><button type="button" role="radio" data-v="system" id="theme-sys">Follow Windows</button><button type="button" role="radio" data-v="light">Light</button><button type="button" role="radio" data-v="dark">Dark</button>
+          </div>
+          <p class="fine" id="theme-note">Light from 7:00, dark from 21:00.</p>
+        </article>
+        <article class="pane arc-pane desk-only">
+          <header class="p-head"><h2>Her menu</h2><span class="fine" id="arc-n">5 of 5</span></header>
+          <p class="muted">Pick up to five buttons for the arc that opens when you click her.</p>
+          <div class="arc-pick" id="arc-pick" role="group" aria-label="Buttons in her menu"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEHAVIOR -->
+    <section class="view desk-only" data-view="behavior" aria-labelledby="b-title">
+      <header class="v-head">
+        <h1 id="b-title">What Vulqen does</h1>
+        <p class="lede">Turn each behavior on or off. Window titles are read on this PC and never sent anywhere.</p>
+      </header>
+      <div class="profiles" id="profiles" role="radiogroup" aria-label="Profile">
+        <button type="button" class="prof" role="radio" data-p="calm"><i></i><b>Calm</b><span>Watches during a focus only. No throwing, no blocking.</span></button>
+        <button type="button" class="prof" role="radio" data-p="coach"><i></i><b>Coach</b><span>Watches all day and throws paper when you drift.</span></button>
+        <button type="button" class="prof" role="radio" data-p="strict"><i></i><b>Strict</b><span>Blocks distracting sites in a focus, reacts after 5 min outside one.</span></button>
+        <button type="button" class="prof" role="radio" data-p="custom"><i></i><b>Custom</b><span>Your own mix of the switches below.</span></button>
+      </div>
+      <div class="feats" id="feats">
+        <article class="feat" data-k="watch"><span class="f-ico"><svg viewBox="0 0 20 20"><path d="M2.5 10s2.8-5 7.5-5 7.5 5 7.5 5-2.8 5-7.5 5-7.5-5-7.5-5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg></span><h3 id="fw-l">Distraction watch</h3><p>During a focus, she reacts when a distracting site is in the window in front.</p><button type="button" class="switch" role="switch" data-set="watch" aria-labelledby="fw-l"><i></i></button></article>
+        <article class="feat" data-k="throwing"><span class="f-ico"><svg viewBox="0 0 20 20"><path d="M4 4h12v8l-4 4H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 16v-4h4M7 8h6M7 11h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 id="ft-l">Throw things</h3><p>Sticky notes and paper balls land on your screen until you go back to work.</p><button type="button" class="switch" role="switch" data-set="throwing" aria-labelledby="ft-l"><i></i></button></article>
+        <article class="feat" data-k="watchAlways"><span class="f-ico"><svg viewBox="0 0 20 20"><path d="M6 3.5h8M6 16.5h8M6.8 3.5c0 3.6 6.4 3.6 6.4 6.5s-6.4 2.9-6.4 6.5M13.2 3.5c0 3.6-6.4 3.6-6.4 6.5s6.4 2.9 6.4 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 id="fa-l">Watch outside a focus</h3><p>Reacts after <span class="inline-seg" id="seg-grace" role="radiogroup" aria-label="Minutes before she reacts"><button type="button" role="radio" data-v="5">5</button><button type="button" role="radio" data-v="10">10</button><button type="button" role="radio" data-v="20">20</button><button type="button" role="radio" data-v="30">30</button></span> min on a distracting site, even with no focus running.</p><button type="button" class="switch" role="switch" data-set="watchAlways" aria-labelledby="fa-l"><i></i></button></article>
+        <article class="feat" data-k="confetti"><span class="f-ico"><svg viewBox="0 0 20 20"><path d="M10 2.8v3M10 14.2v3M2.8 10h3M14.2 10h3M4.9 4.9l2.1 2.1M13 13l2.1 2.1M15.1 4.9L13 7M7 13l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><h3 id="fc-l">Celebrations</h3><p>Confetti when you check a task or finish a focus.</p><button type="button" class="switch" role="switch" data-set="confetti" aria-labelledby="fc-l"><i></i></button></article>
+        <article class="feat" data-k="bubbles"><span class="f-ico"><svg viewBox="0 0 20 20"><path d="M4 4.8h12a1 1 0 0 1 1 1v6.4a1 1 0 0 1-1 1H9.2L5.8 16v-2.8H4a1 1 0 0 1-1-1V5.8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><h3 id="fb-l">Speech bubbles</h3><p>Short lines when she starts a focus, cheers or wants your attention.</p><button type="button" class="switch" role="switch" data-set="bubbles" aria-labelledby="fb-l"><i></i></button></article>
+        <article class="feat" data-k="block"><span class="f-ico"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.4 14.6l9.2-9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3 id="fbk-l">Block distracting sites</h3><p>During a focus she asks before one opens. Back to work sends it away, Open anyway gives you 5 minutes.</p><button type="button" class="switch" role="switch" data-set="block" aria-labelledby="fbk-l"><i></i></button></article>
+        <article class="feat" data-k="hideInShares"><span class="f-ico"><svg viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="9.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 16.6h6M3.6 3.4l12.8 12.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><h3 id="fhs-l">Hidden when you share your screen</h3><p>You still see her. People watching a screen share or a recording don't.</p><button type="button" class="switch" role="switch" data-set="hideInShares" aria-labelledby="fhs-l"><i></i></button></article>
+        <article class="feat" data-k="autostart"><span class="f-ico"><svg viewBox="0 0 20 20"><path d="M10 3.4v6.2M6.1 5.9a5.6 5.6 0 1 0 7.8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3 id="fs-l">Start with Windows</h3><p>Vulqen appears on your desktop when you sign in.</p><button type="button" class="switch" role="switch" id="autostart" aria-labelledby="fs-l"><i></i></button></article>
+      </div>
+      <article class="pane sites">
+        <header class="p-head"><h2>Distracting sites and apps</h2></header>
+        <p class="muted">She reacts when one of these words is in the title of the window in front.</p>
+        <ul class="site-chips" id="sites"></ul>
+        <form id="site-add" autocomplete="off"><input id="site-new" maxlength="40" placeholder="Add a site or app, like twitter" aria-label="Site or app to add"><button type="submit" class="btn">Add</button></form>
+      </article>
+      <div class="grid two">
+        <article class="pane keys-pane">
+          <header class="p-head"><h2>Shortcuts</h2><span class="fine">Work from any app</span></header>
+          <div class="key-row" data-k="focus"><span>Start or stop a focus</span><button type="button" class="kbtn"></button></div>
+          <div class="key-row" data-k="task"><span>Add a task</span><button type="button" class="kbtn"></button></div>
+          <div class="key-row" data-k="brk"><span>Start or skip a break</span><button type="button" class="kbtn"></button></div>
+          <div class="key-row" data-k="sleep"><span>Show or hide Vulqen</span><button type="button" class="kbtn"></button></div>
+          <p class="fine" id="keys-note">Click a shortcut, then press the new keys. Backspace turns it off.</p>
+        </article>
+        <article class="pane ext-pane">
+          <header class="p-head"><h2>Browser extension</h2><span class="pill" id="ext-st">Not connected</span></header>
+          <p class="muted">In Chrome or Edge, the extension blocks distracting sites in the tab itself and keeps their notifications quiet during a focus.</p>
+          <div class="setup" id="ext-setup"></div>
+          <button type="button" class="link" id="ext-open">Open the extension folder</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="view desk-only" data-view="team" aria-labelledby="tm-title">
+      <header class="v-head">
+        <h1 id="tm-title">Team</h1>
+        <p class="lede" id="tm-lede">Join your team with the code your admin shares. Vulqen stays free for everyone.</p>
+      </header>
+      <div class="grid two">
+        <article class="pane" id="tm-out">
+          <header class="p-head"><h2>Join a team</h2></header>
+          <form class="copy-row" id="tm-form" autocomplete="off"><input id="tm-code" maxlength="60" placeholder="Team code" aria-label="Team code"><button type="submit" class="btn primary">Join</button></form>
+          <p class="fine err" id="tm-err" role="alert"></p>
+          <p class="muted">No team yet? An admin creates one in a minute on Vulqen's website, then shares the code.</p>
+          <button type="button" class="btn ghost" id="tm-create">Create a team</button>
+        </article>
+        <article class="pane" id="tm-in" hidden>
+          <header class="p-head"><h2 id="tm-name">Your team</h2><span class="fine" id="tm-code-v"></span></header>
+          <ul class="pol-list" id="tm-pol"></ul>
+          <div class="row-btns"><button type="button" class="btn" id="tm-dash">Open the team dashboard</button><button type="button" class="btn ghost" id="tm-leave">Leave the team</button></div>
+          <p class="fine" id="tm-managed" hidden>Your IT team set this up. Only they can change it.</p>
+        </article>
+        <article class="pane">
+          <header class="p-head"><h2>What your team sees</h2></header>
+          <ul class="plain">
+            <li>Totals for the whole team, added up each week: focus minutes, sessions, breaks and distractions.</li>
+            <li>Shown only when 5 or more people report that week.</li>
+            <li>Never your name, your window titles, your sites, your tasks or your screen.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHONE AND SHARING -->
+    <section class="view desk-only" data-view="phone" aria-labelledby="p-title">
+      <header class="v-head">
+        <h1 id="p-title">Vulqen on your phone</h1>
+        <p class="lede">The same list, the same focus timer and the same week, on your phone. Check a task there and she celebrates here.</p>
+      </header>
+      <div class="grid phone">
+        <article class="pane qr-pane">
+          <div id="sync-off">
+            <div class="qr-ghost" aria-hidden="true"><img src="logo.png" alt="" width="64" height="64"></div>
+            <p class="muted">Turn this on to get a code for your phone. Only your tasks, focus length, focus timer and focus totals are shared. Window titles never leave this PC.</p>
+            <button type="button" class="btn primary block" id="sync-on">Show my phone code</button>
+          </div>
+          <div id="sync-onv" hidden>
+            <div class="qr" id="qr" role="img" aria-label="QR code to open Vulqen on your phone"></div>
+            <ol class="steps">
+              <li>Open the camera on your phone</li>
+              <li>Point it at the code, then tap the link</li>
+              <li>Add Vulqen to your home screen</li>
+            </ol>
+            <p class="fine" id="sync-status">Synced</p>
+            <div class="row-btns"><button type="button" class="btn" id="sync-copy">Copy the phone link</button><button type="button" class="btn ghost" id="sync-stop">Stop syncing</button></div>
+          </div>
+        </article>
+        <article class="pane share-pane">
+          <header class="p-head"><h2>Share Vulqen</h2></header>
+          <p class="muted">Send this link to anyone. On a phone it opens the app. On a PC it also offers Vulqen for Windows.</p>
+          <div class="copy-row"><input id="share-url" readonly value="https://vulqen.web.app" aria-label="Link to share"><button type="button" class="btn primary" id="share-copy">Copy link</button></div>
+          <div class="row-tog"><div><b>Windows installer</b><small>Direct download for Windows 10 and 11</small></div><button type="button" class="btn" id="dl-copy">Copy link</button></div>
+          <div class="row-tog"><div><b>Open the page</b><small>vulqen.web.app</small></div><button type="button" class="btn ghost" id="web-open">Open</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FIRST LAUNCH -->
+    <div class="welcome" id="welcome" hidden>
+      <div class="w-card" role="dialog" aria-modal="true" aria-labelledby="w1-t">
+        <div class="w-track" id="w-track">
+          <section class="w-step desk-only w-mode">
+            <p class="date">Step 1 of 4</p>
+            <h2>How will you use Vulqen?</h2>
+            <p class="lede">Both are free. You can change it later in Team.</p>
+            <div class="modes" role="radiogroup" aria-label="How you use Vulqen">
+              <button type="button" class="mode" role="radio" data-mode="individual" aria-checked="true"><b>Individual</b><span>Just me, on this PC</span></button>
+              <button type="button" class="mode" role="radio" data-mode="team" aria-checked="false"><b>Team</b><span>My company or team uses Vulqen</span></button>
+            </div>
+            <div class="w-team" id="w-team" hidden>
+              <label for="w-code" class="sr">Team code</label>
+              <input id="w-code" maxlength="60" placeholder="Team code from your admin" autocomplete="off">
+              <p class="fine err" id="w-err" role="alert"></p>
+            </div>
+          </section>
+          <section class="w-step">
+            <p class="date">Step 1 of 3</p>
+            <h2 id="w1-t">Meet Vulqen.</h2>
+            <p class="lede desk-only">She lives in the corner of your screen, holds today's list and keeps distractions away while you focus.</p><p class="lede web-only">She holds today's list and your focus timer, and cheers when you get things done.</p>
+            <ul class="w-tips desk-only">
+              <li><b>Click her</b> to open her menu</li>
+              <li><b>Drag her</b> anywhere, or give her a throw</li>
+              <li><b>Triple-click</b> to put her to sleep</li>
+            </ul>
+          </section>
+          <section class="w-step desk-only">
+            <p class="date">Step 2 of 3</p>
+            <h2>Pick her size.</h2>
+            <p class="lede">Watch the bottom-right corner of your screen while you slide.</p>
+            <div class="size-row"><label for="w-size" class="sr">Vulqen's size in pixels</label><input type="range" id="w-size" min="64" max="200" step="4" value="96"><output id="w-size-v" for="w-size">96 px</output></div>
+            <div class="chips" id="w-size-chips"><button type="button" class="chip" data-size="72">Small</button><button type="button" class="chip" data-size="96">Medium</button><button type="button" class="chip" data-size="136">Large</button><button type="button" class="chip" data-size="180">Huge</button></div>
+          </section>
+          <section class="w-step">
+            <p class="date">Step 3 of 3</p>
+            <h2>How long is one focus?</h2>
+            <p class="lede">You can change it any time in Focus.</p>
+            <div class="presets w-presets" id="w-presets">
+              <button type="button" data-min="15"><b>15</b>Sprint</button><button type="button" data-min="25"><b>25</b>Classic</button><button type="button" data-min="50"><b>50</b>Deep work</button><button type="button" data-min="90"><b>90</b>Long haul</button>
+            </div>
+          </section>
+        </div>
+        <footer class="w-foot">
+          <div class="w-dots" id="w-dots" aria-hidden="true"></div>
+          <button type="button" class="btn ghost" id="w-back">Back</button>
+          <button type="button" class="btn primary" id="w-next">Next</button>
+        </footer>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="palette" id="palette" hidden>
+  <div class="pal-card" role="dialog" aria-modal="true" aria-label="Commands">
+    <div class="pal-in"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.8 12.8l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="pal-q" placeholder="Search, or type “add milk” or “50”" autocomplete="off" spellcheck="false" aria-label="Command" aria-controls="pal-list"><kbd>Esc</kbd></div>
+    <ul id="pal-list" role="listbox" aria-label="Commands"></ul>
+    <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd>move</span><span><kbd>Enter</kbd>run</span><span><kbd>Esc</kbd>close</span></p>
+  </div>
+</div>
+<div class="wrap-ov" id="wrap" hidden>
+  <div class="wrap-card" role="dialog" aria-modal="true" aria-labelledby="wrap-t">
+    <p class="date" id="wrap-d"></p>
+    <h2 id="wrap-t">Wrap up the day</h2>
+    <p class="lede" id="wrap-sum"></p>
+    <div class="wrap-done" id="wrap-done"></div>
+    <ul class="wrap-list" id="wrap-list"></ul>
+    <footer class="wrap-foot"><p class="fine">Done tasks leave the list.</p><button type="button" class="btn ghost" id="wrap-cancel">Not now</button><button type="button" class="btn primary" id="wrap-go">Good night</button></footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="vendor/qrcode.js"></script>
+<script src="sync-core.js"></script>
+<script src="three.min.js"></script>
+<script src="vulqen.js"></script>
+<script src="brands.js"></script>
+<script src="states.js"></script>
+<script src="web.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
